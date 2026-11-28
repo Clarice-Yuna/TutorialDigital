@@ -218,155 +218,146 @@
   </section>
 
   <!-- ============ 4. PESQUISA COMPLETA ============ -->
-  <section id="pesquisa">
+    <section id="pesquisa">
     <span class="sec-label">4 • Pesquisa</span>
     <h2>Pesquisa: a diferença entre as IAs 🔍</h2>
-    <p>Conteúdo completo e aprofundado do <b>Tutorial Digital</b> — Tema 1 (diferenças) e Tema 2 (fundamentos da IA Generativa), com todo o material original da pesquisa.</p>
+    <p>Uma explicação simples (sem palavras difíceis!) sobre <b>IA tradicional</b> e <b>IA generativa</b>, para quem está começando o curso de Desenvolvimento de Sistemas.</p>
 
-    <h3>Tema 1 — Diferenças entre IA tradicional e IA generativa</h3>
+    <h3>Tema 1 — IA tradicional x IA generativa</h3>
 
     <div class="vs-row">
       <div class="vs-box trad">
-        <h3>⚙️ O que é Inteligência Artificial Tradicional</h3>
-        <p>A Inteligência Artificial Tradicional é um ramo da IA que utiliza <b>regras lógicas, árvores de decisão, algoritmos determinísticos e sistemas especialistas</b> para simular raciocínio humano. Essa abordagem é extremamente confiável em contextos previsíveis, como diagnósticos e rotinas industriais. A IA tradicional opera com base em estruturas formais de conhecimento, usando linguagens lógicas, estruturas de decisão e regras <b>“se... então...”</b> para simular raciocínio.</p>
+        <h3>⚙️ O que é IA Tradicional</h3>
+        <p>É a IA que segue <b>regras e decisões programadas</b>. Funciona como um manual: “<i>se acontecer isso, faça aquilo</i>”. Ela é ótima para tarefas repetitivas e previsíveis, como separar e-mails ou prever um número.</p>
+        <p class="arrow-note">🧭 Exemplo: um filtro de spam que manda para a lixeira o que parecer phishing.</p>
       </div>
       <div class="vs-box gen">
-        <h3>✨ O que é Inteligência Artificial Generativa</h3>
-        <p>Inteligência artificial generativa (IA generativa ou GenAI) é um ramo da inteligência artificial que usa <b>modelos generativos</b> para produzir <b>texto, imagens, vídeo, áudio, código de programação e outros tipos de dados digitais</b>. Esses modelos aprendem os padrões e as estruturas presentes nos seus dados de treinamento e os usam para criar conteúdo novo em resposta a uma entrada, que em geral é um pedido em linguagem natural, chamado <b>prompt</b>.</p>
+        <h3>✨ O que é IA Generativa</h3>
+        <p>É a IA que <b>cria coisas novas</b>: texto, imagem, código, áudio ou vídeo. Você escreve um pedido (o <b>prompt</b>) e ela responde. Ela “aprendeu” lendo milhões de exemplos e tenta continuar no mesmo estilo.</p>
+        <p class="arrow-note">🧭 Exemplo: você pede “faça um resumo” e ela escreve o texto para você.</p>
       </div>
     </div>
 
     <div class="vs-row">
       <div class="vs-box trad">
-        <h3>Características da IA Tradicional</h3>
-        <p>A IA Tradicional abrange desde sistemas especialistas com regras explícitas até algoritmos clássicos de aprendizado de máquina (como regressão, árvores de decisão, random forests, SVM e redes neurais clássicas voltadas à classificação ou previsão).</p>
+        <h3>Como ela trabalha</h3>
         <ul class="tight">
-          <li><b>Foco analítico e preditivo:</b> Responde a perguntas do tipo “qual é a categoria?”, “qual será o valor?” ou “qual ação tomar?”, em vez de redigir ou sintetizar criações inéditas.</li>
-          <li><b>Dependência de dados estruturados e rotulados:</b> Modelos supervisionados tradicionais costumam exigir tabelas organizadas, variáveis bem definidas (features) e rótulos claros para treinar com precisão.</li>
-          <li><b>Maior previsibilidade e interpretabilidade:</b> Em muitos algoritmos clássicos (como árvores de decisão ou regressões), é mais direto auditar quais variáveis pesaram em uma decisão, o que favorece áreas reguladas como crédito, saúde e indústria.</li>
-          <li><b>Escopo específico:</b> Um modelo costuma ser treinado para resolver uma tarefa concreta (por exemplo, detectar fraude em transações ou prever demanda), exigindo novos dados e retreino quando o cenário muda.</li>
+          <li><b>Faz uma coisa bem feita:</b> resolve uma tarefa específica (ex.: prever se um cliente vai cancelar).</li>
+          <li><b>Precisa de dados organizados:</b> tabelas e informações bem separadas para aprender.</li>
+          <li><b>É mais previsível:</b> quase sempre dá a mesma resposta para a mesma entrada.</li>
         </ul>
       </div>
       <div class="vs-box gen">
-        <h3>Características da IA Generativa</h3>
-        <p>A IA Generativa utiliza arquiteturas modernas — como transformers, modelos de linguagem de grande porte (LLMs), modelos de difusão e redes generativas — para estimar distribuições complexas de dados e gerar saídas novas.</p>
+        <h3>Como ela trabalha</h3>
         <ul class="tight">
-          <li><b>Capacidade de criação multimodal e aberta:</b> Produz respostas em linguagem natural, resume documentos, escreve e depura código, gera ilustrações, compõe músicas e cria cenas em vídeo.</li>
-          <li><b>Generalização e adaptação por contexto:</b> Modelos fundacionais podem executar múltiplas tarefas sem retreino específico para cada uma, guiados por instruções (prompts), exemplos no contexto ou ajuste fino (fine-tuning).</li>
-          <li><b>Probabilidade e variabilidade criativa:</b> Cada geração resulta de escolhas probabilísticas sobre tokens ou pixels, permitindo variações ricas e fluidez, mas também trazendo o risco de alucinações (afirmações plausíveis porém incorretas ou inventadas).</li>
-          <li><b>Alto custo computacional no treinamento e na inferência:</b> Treinar e operar grandes modelos generativos geralmente demanda infraestrutura intensiva em GPUs/TPUs e grande volume de dados variados.</li>
+          <li><b>Cria de tudo:</b> texto, imagem, código, música — tudo a partir de um pedido.</li>
+          <li><b>Varia a cada vez:</b> como “sorteia” palavras ou pixels, pode dar respostas diferentes.</li>
+          <li><b>Precisa de muito computador:</b> treinar e usar esses modelos grandes consome bastante processamento.</li>
         </ul>
       </div>
     </div>
 
     <div class="vs-row">
       <div class="vs-box trad">
-        <h3>Exemplos de aplicações da IA Tradicional</h3>
+        <h3>Exemplos no dia a dia</h3>
         <ul class="tight">
-          <li><b>Detecção de fraude bancária:</b> Identificação em tempo real de compras atípicas com base no histórico do cartão, valor, local e horário.</li>
-          <li><b>Sistemas de recomendação clássicos:</b> Sugestão de produtos ou filmes usando filtragem colaborativa e modelos de ranqueamento sobre interações passadas.</li>
-          <li><b>Previsão de demanda e churn:</b> Estimativa de vendas, estoque necessário ou probabilidade de cancelamento de clientes a partir de séries históricas e métricas cadastrais.</li>
-          <li><b>Reconhecimento óptico e classificação direta:</b> Triagem de e-mails como spam ou não spam, diagnóstico assistido por modelos tabulares ou de visão clássica em tarefas delimitadas.</li>
+          <li>Banco avisando compra estranha no seu cartão.</li>
+          <li>Netflix ou Spotify sugerindo o que assistir/ouvir.</li>
+          <li>Loja prevendo quanto vai vender no mês.</li>
+          <li>E-mail marcado como spam automaticamente.</li>
         </ul>
       </div>
       <div class="vs-box gen">
-        <h3>Exemplos de aplicações da IA Generativa</h3>
+        <h3>Exemplos no dia a dia</h3>
         <ul class="tight">
-          <li><b>Assistentes conversacionais e redação:</b> Redação de rascunhos, tradução contextual, explicação de conceitos complexos e síntese de textos longos.</li>
-          <li><b>Programação assistida:</b> Geração de funções, refatoração de código, criação de testes unitários e conversão entre linguagens.</li>
-          <li><b>Criação visual, sonora e audiovisual:</b> Geração de imagens e conceitos artísticos via prompts, locuções sintéticas, trilhas e prototipação de vídeos.</li>
-          <li><b>Busca e análise sintética:</b> Resposta direta a consultas combinando informações de múltiplas fontes em um texto coerente.</li>
+          <li>Chat que escreve ou traduz um texto para você.</li>
+          <li>IA que ajuda a programar e corrigir código.</li>
+          <li>Ferramenta que cria uma imagem a partir de palavras.</li>
+          <li>Resposta que junta várias fontes num texto só.</li>
         </ul>
       </div>
     </div>
 
-    <h3>Uma comparação entre as duas tecnologias</h3>
+    <h3>Resumo: as duas lado a lado</h3>
     <table>
-      <thead><tr><th>Critério</th><th>IA Tradicional</th><th>IA Generativa</th></tr></thead>
+      <thead><tr><th>Ponto</th><th>IA Tradicional</th><th>IA Generativa</th></tr></thead>
       <tbody>
-        <tr><td>Objetivo principal</td><td>Classificar, prever, ranquear ou otimizar decisões</td><td>Gerar novo conteúdo (texto, imagem, áudio, código, vídeo)</td></tr>
-        <tr><td>Tipo de saída</td><td>Rótulos, probabilidades, números ou ações</td><td>Conteúdo inédito, estruturado ou criativo, em formato aberto</td></tr>
-        <tr><td>Dados de entrada típicos</td><td>Dados tabulares, séries temporais, registros rotulados</td><td>Grandes corpora de texto, imagens, áudio, código e prompts</td></tr>
-        <tr><td>Versatilidade</td><td>Alta precisão em tarefas específicas e bem delimitadas</td><td>Alta versatilidade em múltiplas tarefas e formatos</td></tr>
-        <tr><td>Principal ponto de atenção</td><td>Viés histórico nos dados e perda de precisão fora do padrão</td><td>Alucinações, inconsistências factuais e custo computacional</td></tr>
+        <tr><td>Objetivo</td><td>Classificar, prever ou decidir</td><td>Criar algo novo (texto, imagem, código…)</td></tr>
+        <tr><td>Resposta</td><td>Número, rótulo ou ação</td><td>Conteúdo criado do zero</td></tr>
+        <tr><td>Versatilidade</td><td>Manda bem em uma tarefa</td><td>Faz várias tarefas diferentes</td></tr>
+        <tr><td>Cuidado principal</td><td>Pode errar fora do padrão</td><td>Pode “inventar” coisas (alucinar)</td></tr>
       </tbody>
     </table>
 
-    <h3>Tema 2 — Fundamentos da Inteligência Artificial Generativa</h3>
+    <h3>Tema 2 — Fundamentos da IA Generativa</h3>
 
     <div class="paper tilt-l">
       <div class="tape"></div>
-      <h3>O conceito de IA Generativa</h3>
-      <p>A Inteligência Artificial Generativa é um ramo da inteligência artificial focado em <b>criar novos conteúdos originais</b> — como textos, imagens, códigos de programação, áudios, músicas e vídeos — a partir de instruções fornecidas pelo usuário (prompts). Diferente de sistemas analíticos que apenas classificam ou preveem dados já existentes, modelos generativos aprendem a estrutura profunda e os padrões estatísticos de grandes volumes de exemplos para produzir material inédito.</p>
+      <h3>O que ela faz, na prática</h3>
+      <p>A IA generativa é a parte da inteligência artificial que <b>cria conteúdo novo</b> (textos, imagens, código, áudios) a partir de um pedido seu. Diferente da IA tradicional, que só classifica o que já existe, ela “monta” algo inédito copiando o estilo do que aprendeu.</p>
     </div>
 
     <div class="paper tilt-r">
       <div class="tape"></div>
-      <h3>Como a IA cria textos, imagens, códigos e outros conteúdos</h3>
-      <p>O funcionamento parte de uma fase de treinamento em larga escala seguida pela geração probabilística (inferência):</p>
+      <h3>Como ela cria?</h3>
       <ul class="tight">
-        <li><b>Textos e Códigos:</b> Utilizam Grandes Modelos de Linguagem (LLMs) baseados na arquitetura Transformer. O texto ou código é dividido em pequenas unidades chamadas <b>tokens</b> (palavras, sílabas ou símbolos). Com mecanismos de <b>atenção</b>, o modelo avalia o contexto completo e prevê, passo a passo, qual é o próximo token mais provável e coerente com a instrução recebida.</li>
-        <li><b>Imagens e Vídeos:</b> Empregam principalmente modelos de difusão. Durante o treinamento, o sistema aprende a adicionar ruído visual gradualmente a milhões de imagens até virarem estática pura e, depois, aprende o processo inverso. Na hora de criar, ele parte de um quadro de ruído aleatório e o refina etapa por etapa, guiado pela descrição textual, até formar uma imagem ou sequência de quadros em movimento.</li>
-        <li><b>Áudio e Música:</b> Combinam redes neurais sequenciais e modelos de difusão acústica para sintetizar ondas sonoras, replicar timbres de voz com entonação natural ou compor arranjos musicais a partir de descrições de estilo e letra.</li>
+        <li><b>Texto e código:</b> ela leu textos e códigos da internet e aprendeu a <b>adivinhar a próxima palavra</b>, uma de cada vez, seguindo o que você pediu.</li>
+        <li><b>Imagem e vídeo:</b> começa com uma tela cheia de <b>borrão</b> e, passo a passo, vai limpando e desenhando até formar a imagem que você descreveu.</li>
+        <li><b>Áudio e música:</b> junta pedaços de som para imitar uma voz natural ou montar uma música no estilo pedido.</li>
       </ul>
     </div>
 
-    <h3>Exemplos de ferramentas disponíveis atualmente</h3>
+    <h3>Ferramentas que você pode usar</h3>
     <table>
-      <thead><tr><th>Categoria</th><th>Exemplos de Ferramentas</th><th>Foco Principal</th></tr></thead>
+      <thead><tr><th>Serve para</th><th>Exemplos</th></tr></thead>
       <tbody>
-        <tr><td>Texto e Raciocínio</td><td>Gemini, ChatGPT, Claude</td><td>Redação, resumo, pesquisa, análise de documentos e conversação multimodal</td></tr>
-        <tr><td>Programação</td><td>GitHub Copilot, Cursor, Claude Code, Google Antigravity</td><td>Autocompletar, refatoração, depuração e criação de aplicações assistidas por agentes</td></tr>
-        <tr><td>Imagens e Design</td><td>Midjourney, Adobe Firefly, Canva Magic Studio, Flux</td><td>Ilustrações, fotorrealismo, edição generativa e peças visuais</td></tr>
-        <tr><td>Vídeo</td><td>Google Veo, OpenAI Sora, Runway, HeyGen, Kling AI</td><td>Geração de cenas a partir de texto/imagem, áudio sincronizado e avatares digitais</td></tr>
-        <tr><td>Áudio e Voz</td><td>ElevenLabs, Descript</td><td>Narração realista em múltiplos idiomas, clonagem de voz e edição via transcrição</td></tr>
+        <tr><td>Conversar e escrever</td><td>Gemini, ChatGPT, Claude</td></tr>
+        <tr><td>Programar</td><td>GitHub Copilot, Cursor</td></tr>
+        <tr><td>Fazer imagens</td><td>Midjourney, Canva, Adobe Firefly</td></tr>
+        <tr><td>Vídeo e voz</td><td>Veo, Sora, ElevenLabs</td></tr>
       </tbody>
     </table>
 
     <div class="vs-row">
       <div class="vs-box trad">
-        <h3>Benefícios do uso da IA</h3>
+        <h3>Por que é útil (benefícios)</h3>
         <ul class="tight">
-          <li><b>Aumento de produtividade:</b> Automatiza rascunhos, relatórios, traduções e tarefas repetitivas em segundos, liberando tempo para revisão estratégica.</li>
-          <li><b>Aceleração do desenvolvimento de software:</b> Ajuda programadores a escrever testes, explicar códigos legados e prototipar sistemas com muito mais rapidez.</li>
-          <li><b>Democratização criativa:</b> Permite que pessoas sem domínio técnico avançado em design, edição de vídeo ou música transformem ideias em protótipos visuais e sonoros.</li>
-          <li><b>Personalização em escala:</b> Adapta explicações educacionais, materiais de treinamento e atendimentos ao nível e ao contexto de cada usuário.</li>
+          <li><b>Agilidade:</b> faz rascunhos e tarefas repetitivas em segundos.</li>
+          <li><b>Ajuda a programar:</b> explica código, cria testes e acelera o projeto.</li>
+          <li><b>Democratiza:</b> quem não é designer ou músico também cria protótipos.</li>
         </ul>
       </div>
       <div class="vs-box gen">
-        <h3>Limitações e riscos</h3>
+        <h3>O que ficar de olho (riscos)</h3>
         <ul class="tight">
-          <li><b>Alucinações:</b> Como geram respostas por probabilidade estatística, os modelos podem inventar fatos, citações ou trechos de código inexistentes com tom convincente.</li>
-          <li><b>Vieses nos dados de treinamento:</b> Estereótipos e desequilíbrios presentes nos dados históricos usados no treinamento podem ser reproduzidos nas respostas.</li>
-          <li><b>Direitos autorais e propriedade intelectual:</b> Há debates jurídicos e técnicos sobre o uso de obras protegidas no treinamento e sobre a titularidade do conteúdo gerado.</li>
-          <li><b>Desinformação e deepfakes:</b> A facilidade de criar imagens, áudios e vídeos realistas eleva o risco de fraudes, golpes de identidade e manipulação de opinião pública.</li>
-          <li><b>Segurança e privacidade de dados:</b> Inserir informações confidenciais ou dados pessoais em plataformas públicas pode expor segredos corporativos ou violar normas de proteção de dados.</li>
+          <li><b>Inventa coisas:</b> pode afirmar fatos errados com cara de certo (alucinação).</li>
+          <li><b>Cópias e direitos:</b> pode usar estilo de terceiros sem avisar.</li>
+          <li><b>Fake news e golpes:</b> imagens e vozes falsas podem enganar pessoas.</li>
+          <li><b>Privacidade:</b> não coloque senhas ou dados pessoais em prompts abertos.</li>
         </ul>
       </div>
     </div>
 
     <div class="paper tilt-l">
       <div class="tape"></div>
-      <h3>Uso ético e responsável da tecnologia</h3>
+      <h3>Usar com responsabilidade</h3>
       <ul class="tight">
-        <li><b>Supervisão humana constante (Human-in-the-loop):</b> Nunca publicar textos, diagnósticos, análises jurídicas ou códigos gerados por IA sem verificação crítica de precisão e segurança.</li>
-        <li><b>Transparência:</b> Informar claramente quando conteúdos relevantes (especialmente imagens, vídeos, vozes sintéticas ou textos jornalísticos/acadêmicos) foram criados ou editados com IA.</li>
-        <li><b>Proteção de dados e privacidade:</b> Evitar o envio de dados sensíveis, senhas, informações financeiras ou registros de terceiros em prompts sem garantias corporativas de retenção zero.</li>
-        <li><b>Respeito à autoria e à integridade:</b> Não utilizar ferramentas generativas para imitar a voz, a imagem ou o estilo de pessoas reais sem consentimento explícito, nem para plagiar trabalhos acadêmicos ou profissionais.</li>
+        <li><b>Você manda:</b> revise sempre o que a IA entrega antes de usar ou publicar.</li>
+        <li><b>Seja transparente:</b> avise quando um texto ou imagem foi feito por IA.</li>
+        <li><b>Proteja dados:</b> nada de senhas, notas ou dados de terceiros nos prompts.</li>
+        <li><b>Respeite autoria:</b> não use a voz/imagem de ninguém sem permissão, nem para colar trabalho.</li>
       </ul>
     </div>
 
     <div class="paper" style="background:#FFF8DC">
       <div class="tape"></div>
       <h3>🧪 Mini-atividade</h3>
-      <p>Escolha uma tarefa do seu dia a dia (resumo, planilha, roteiro) e escreva um <b>prompt</b> para uma IA generativa. Depois, revise criticamente: o que ela acertou? O que precisa corrigir? Essa é a habilidade central de PTIC: <span class="hl">usar IA com pensamento crítico</span>.</p>
+      <p>Pegue uma tarefa simples (um resumo ou um plano) e escreva um <b>prompt</b> para uma IA. Depois leia com atenção: o que ela acertou? O que você corrigiria? Essa é a principal habilidade de PTIC: <span class="hl">usar IA com pensamento crítico</span>.</p>
       <p style="text-align:center;margin-top:10px"><a class="btn" href="#inicio">↺ Voltar ao início</a></p>
     </div>
   </section>
 
-
-  <!-- ============ FINAL: CARTA ORIGINAL + DECLARAÇÃO ============ -->
-  <section id="final">
+<section id="final">
     <span class="sec-label">Final • Carta original + Declaração</span>
     <h2>Carta original e declaração de IA</h2>
 <div class="paper">
