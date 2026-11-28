@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial Digital — ETEC Sebrae | PTIC + IA</title>
+<style>
+  /* Estilo colegial / caderno — sem gradiente roxo, sem Inter, sem cards iguais */
+  :root{
+    --paper:#FFFDF5; --ink:#22304A; --pen:#1D4ED8; --red:#D32F2F;
+    --hl:#FFE27A; --pink:#FFD6E0; --green:#D9F2D9; --blue-st:#D6E9FF;
+    --line:#B9D2F2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;
+    color:var(--ink);
+    background-color:#F7F3E8;
+    background-image:
+      linear-gradient(90deg, transparent 56px, rgba(211,47,47,.35) 56px, rgba(211,47,47,.35) 58px, transparent 58px),
+      repeating-linear-gradient(transparent, transparent 30px, rgba(29,78,216,.14) 30px, rgba(29,78,216,.14) 31px);
+    line-height:1.6;
+  }
+  .hand{font-family:'Segoe Print','Comic Sans MS','Bradley Hand',cursive}
+  /* topo */
+  header.top{position:sticky;top:0;z-index:20;background:#FFFDF5;border-bottom:3px solid var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  .top-in{max-width:1020px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-badge{width:42px;height:42px;background:var(--hl);border:3px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;display:grid;place-items:center;font-size:20px;transform:rotate(-3deg)}
+  .logo b{font-size:18px}
+  .logo small{display:block;font-size:12px;color:#5A6B84}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
+  nav.tabs a{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:15px;color:var(--ink);text-decoration:none;padding:7px 14px;border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff}
+  nav.tabs a:nth-child(odd){transform:rotate(-1deg)}
+  nav.tabs a:nth-child(even){transform:rotate(1deg)}
+  nav.tabs a:hover{background:var(--hl)}
+  nav.tabs a.active{background:var(--pen);color:#fff}
+  main{max-width:1020px;margin:0 auto;padding:0 16px 60px}
+  section{padding:34px 0 8px;scroll-margin-top:90px}
+  .sec-label{display:inline-block;font-family:'Segoe Print','Comic Sans MS',cursive;background:var(--ink);color:#fff;padding:5px 14px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font-size:14px;transform:rotate(-1deg)}
+  h2{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:clamp(26px,4vw,38px);margin:12px 0 8px;line-height:1.15}
+  h3{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:20px;margin:18px 0 8px}
+  p{margin-bottom:10px;font-size:16px}
+  .hl{background:linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);padding:0 3px}
+  .hl-blue{background:linear-gradient(transparent 55%, var(--blue-st) 55%, var(--blue-st) 92%, transparent 92%);padding:0 3px}
+  /* banner com foto */
+  .banner{position:relative;border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;overflow:hidden;margin-top:16px;background:#22304A;transform:rotate(-.4deg)}
+  .banner img{width:100%;height:340px;object-fit:cover;display:block;opacity:.92}
+  .banner-cap{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,253,245,.96);border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px}
+  .banner-cap h1{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:clamp(24px,4vw,36px);line-height:1.1}
+  .banner-cap p{font-size:14.5px;margin:4px 0 0}
+  .tape{position:absolute;width:110px;height:28px;background:rgba(255,226,122,.85);border-left:2px dashed rgba(0,0,0,.15);border-right:2px dashed rgba(0,0,0,.15);top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:2}
+  /* papeis */
+  .paper{background:#fff;border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:22px;position:relative;margin-top:18px;box-shadow:4px 5px 0 rgba(34,48,74,.18)}
+  .paper.tilt-l{transform:rotate(-.6deg)} .paper.tilt-r{transform:rotate(.6deg)}
+  .paper .tape{top:-14px}
+  .sticky{display:inline-block;padding:10px 14px;border:2px solid var(--ink);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:14px;margin:4px 6px 4px 0}
+  .sticky.pink{background:var(--pink);transform:rotate(-2deg)}
+  .sticky.green{background:var(--green);transform:rotate(1.5deg)}
+  .sticky.blue{background:var(--blue-st);transform:rotate(-1deg)}
+  .sticky.yellow{background:var(--hl);transform:rotate(2deg)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  ul.tight{margin:8px 0 8px 20px} ul.tight li{margin-bottom:6px;font-size:15.5px}
+  .doodle{width:34px;height:34px;vertical-align:middle}
+  .doodle-big{width:52px;height:52px}
+  .arrow-note{font-family:'Segoe Print','Comic Sans MS',cursive;color:var(--red);font-size:15px;display:flex;align-items:center;gap:8px;margin:8px 0}
+  table{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;border:2.5px solid var(--ink);font-size:14.5px}
+  th,td{border:1.5px solid var(--ink);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--ink);color:#fff;font-family:'Segoe Print','Comic Sans MS',cursive;font-size:14px}
+  td:first-child{font-weight:700;background:#FFF8DC}
+  tr:nth-child(even) td{background:#F4F8FF}
+  .vs-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .vs-box{border:2.5px solid var(--ink);padding:18px;background:#fff}
+  .vs-box.trad{border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-.5deg)}
+  .vs-box.gen{border-radius:15px 255px 15px 225px/225px 15px 255px 15px;background:#FFF8DC;transform:rotate(.5deg)}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .step{border:2.5px solid var(--ink);background:#fff;padding:14px;border-radius:15px 255px 15px 225px/225px 15px 255px 15px}
+  .step:nth-child(odd){transform:rotate(-1deg)} .step:nth-child(even){transform:rotate(1deg)}
+  .step b{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:16px}
+  .step p{font-size:14px;margin:4px 0 0}
+  .step .fav{background:var(--hl);padding:2px 6px;font-weight:700}
+  .quote-box{border-left:6px solid var(--red);background:#FFF5F5;padding:16px 18px;margin:14px 0;font-family:Georgia,serif;font-style:italic;font-size:17px}
+  .sign{font-family:Georgia,serif;font-weight:700;font-size:18px;text-align:right}
+  .decl{border:3px dashed var(--pen);background:#EFF6FF;padding:20px;margin-top:18px;border-radius:12px}
+  .decl h3{color:var(--pen)}
+  footer{background:var(--ink);color:#fff;padding:26px 16px;margin-top:40px}
+  footer .in{max-width:1020px;margin:0 auto;font-size:14px}
+  footer a{color:var(--hl)}
+  .btn{display:inline-block;font-family:'Segoe Print','Comic Sans MS',cursive;font-size:16px;background:var(--hl);color:var(--ink);border:2.5px solid var(--ink);padding:10px 20px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;text-decoration:none;cursor:pointer}
+  .btn:active{transform:translateY(2px)}
+  @media(max-width:820px){.grid2,.grid3,.vs-row,.timeline{grid-template-columns:1fr} .banner img{height:260px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">
+      <div class="logo-badge">✏️</div>
+      <div><b>Tutorial Digital</b><small>ETEC Sebrae • Desenvolvimento de Sistemas • PTIC</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#inicio" class="active">1. Início</a>
+      <a href="#carta">2. Carta</a>
+      <a href="#experiencia">3. Experiência</a>
+      <a href="#pesquisa">4. Pesquisa</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. INÍCIO ============ -->
+  <section id="inicio">
+    <span class="sec-label">1 • Início</span>
+    <h2>Bem-vindo(a) à ETEC Sebrae! <svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L24 14 L35 15 L26 22 L29 33 L20 27 L11 33 L14 22 L5 15 L16 14 Z" fill="#FFE27A" stroke="#22304A" stroke-width="2" stroke-linejoin="round"/></svg></h2>
+
+    <div class="banner">
+      <div class="tape"></div>
+      <img src="etec-sebrae-banner.jpg" alt="Entrada da ETEC e FATEC Sebrae-SP, com placas do Sebrae-SP, ESE, EN e CPS">
+      <div class="banner-cap">
+        <h1>ETEC SEBRAE — Campos Elíseos</h1>
+        <p>Foto da entrada da escola (Etec/Fatec Sebrae-SP). Parceria entre o <b>Centro Paula Souza</b> e o <b>Sebrae-SP</b>, implantada em <b>2014</b>, dentro da Escola de Negócios Sebrae-SP Alencar Burti — Alameda Nothmann, 598, São Paulo/SP.</p>
+      </div>
+    </div>
+
+    <div class="paper tilt-l">
+      <div class="tape"></div>
+      <h3>🏫 Um pouquinho sobre a escola</h3>
+      <p>A ETEC Sebrae oferece <span class="hl">ensino técnico gratuito e de qualidade</span>, com foco em <b>tecnologia, gestão e empreendedorismo</b>. A proposta é ligar a teoria às necessidades reais do mercado: laboratórios, projetos práticos e professores com experiência de mercado.</p>
+      <p><b>Endereço:</b> Alameda Nothmann, 598 – Campos Elíseos – SP • <b>Telefone:</b> (11) 3224-0889 • <b>Site:</b> etecsebrae.cps.sp.gov.br</p>
+      <div>
+        <span class="sticky blue">💻 Desenvolvimento de Sistemas</span>
+        <span class="sticky pink">📈 Marketing</span>
+        <span class="sticky green">🗂️ Administração</span>
+        <span class="sticky yellow">🌐 Informática para Internet</span>
+        <span class="sticky blue">📱 Apps para Smartphones</span>
+      </div>
+      <p class="arrow-note"><svg class="doodle" viewBox="0 0 60 30" aria-hidden="true"><path d="M4 20 C 18 6, 34 28, 50 12 M50 12 l-8 -1 M50 12 l-2 8" fill="none" stroke="#D32F2F" stroke-width="2.5" stroke-linecap="round"/></svg> neste tutorial, o foco é o curso de <b>Desenvolvimento de Sistemas (DS)</b> e a disciplina <b>PTIC</b>!</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. CARTA DIVIDIDA ============ -->
+  <section id="carta">
+    <span class="sec-label">2 • Carta</span>
+    <h2>Carta da Clarice Yuna — dividida em partes 💌</h2>
+    <p>Separei a carta em <b>3 partes</b> para ficar mais fácil de ler: <span class="hl">introdução</span>, <span class="hl">conselhos</span> e a <span class="hl-blue">frase final</span>. A <b>carta original completa</b> e a declaração de uso de IA estão no <b>final de tudo</b>, depois da pesquisa.</p>
+
+    <div class="paper tilt-r">
+      <div class="tape"></div>
+      <h3>✏️ Parte 1 — Introdução</h3>
+      <p>“Olá! Seja muito bem-vindo à ETEC Sebrae! Quero te apresentar um pouco da nossa escola e falar sobre uma matéria muito importante. A nossa ETEC tem diferentes cursos, mas aqui o foco é <b>Desenvolvimento de Sistemas (DS)</b>, e uma das principais disciplinas que você vai ter é a <b>PTIC</b>.”</p>
+    </div>
+<div class="paper tilt-r">
+      <div class="tape"></div>
+      <h3>💡 Parte 2 — Conselhos</h3>
+      <p>“Como alguém que já passou por tudo isso, quero te dar <b>três conselhos</b> baseados no que eu vivi na pele esse ano:”</p>
+      <ul class="tight">
+        <li><b>1. Se esforce e não deixe nada para a última hora:</b> no começo foi difícil acompanhar tudo e se enrolar com os prazos prejudica demais. Quando me esforcei e foquei nas aulas, consegui entregar trabalhos muito melhores e garantir uma boa menção.</li>
+        <li><b>2. Tenha pensamento crítico com as IAs:</b> tentei depender da Inteligência Artificial para resolver tudo e acabei me frustrando, porque ela nem sempre tem a resposta certa e mais atrapalhou do que ajudou. Leia sempre tudo com atenção e use a IA com consciência.</li>
+        <li><b>3. Não guarde suas dúvidas, fale com o professor:</b> sempre que eu travava em algum trabalho ou tinha uma ideia, mas não sabia se estava certa, eu ia falar com o Andrébas. Perguntar para ele me ajudou bastante! Ele vai te guiar pelo caminho certo. Não tenha medo de perguntar.</li>
+      </ul>
+      <p>“Para fechar, <b>faça amigos!</b> Ter um grupo que se ajuda e se comunica faz toda a diferença no curso.”</p>
+    </div>
+
+    <div class="paper tilt-l">
+      <div class="tape"></div>
+      <h3>❤️ Parte 3 — A frase</h3>
+      <div class="quote-box">“Não se cobre tanto e respeite o seu tempo; está tudo bem não entender tudo de primeira, o importante é não desistir!”</div>
+      <p>Boa sorte no curso e aproveite muito!</p>
+      <p class="sign">— Clarice Yuna</p>
+    </div>
+
+    <!-- Carta original + declaração -->
+
+  </section>
+
+  <!-- ============ 3. EXPERIÊNCIA + PTIC (só parte da disciplina) ============ -->
+  <section id="experiencia">
+    <span class="sec-label">3 • Experiência</span>
+    <h2>Minha experiência + PTIC</h2>
+
+    <div class="paper tilt-l" style="background:#FFF8DC">
+      <div class="tape"></div>
+      <p style="font-size:18px"><b>Olá, seja bem-vindo!</b> Agora irei contar sobre uma das disciplinas que temos no curso de <b>Desenvolvimento de Sistemas (DS)</b>: a <b>PTIC — Projetos de Tecnologia da Informação e Comunicação</b>.</p>
+      <p>Eu sou a <b>Clarice Yuna</b> e já passei por essa matéria na ETEC Sebrae.</p>
+    </div>
+
+    <div class="paper tilt-r">
+      <div class="tape"></div>
+      <h3>📚 Sobre a disciplina</h3>
+      <p>A PTIC é ministrada pelo professor <b>André Luiz, o “Andrébas”</b>. No começo a matéria parece tranquila, mas ao longo do ano os trabalhos vão ficando mais difíceis e exigem atenção aos detalhes. Quem acompanha as aulas e entende o que é pedido consegue acompanhar bem o ritmo — por isso, vale a pena levar a disciplina a sério desde o primeiro dia.</p>
+      <p>Durante o ano, o conteúdo foi organizado em quatro bimestres, cada um com um tema diferente: começamos com <b>Word e sistemas operacionais</b>, depois passamos para <b>Excel</b>, em seguida <b>Pensamento Computacional</b> e, para fechar, <b>Banco de Dados e Inteligências Artificiais</b>.</p>
+      <p>Na minha experiência, o <b>2º bimestre, de Excel</b>, foi o mais interessante: o conteúdo é direto, fácil de entender e dá para aplicar no dia a dia, em planilhas e na organização de informações.</p>
+      <div class="timeline">
+        <div class="step"><b>1º Bimestre</b><p>Word e Sistemas Operacionais</p></div>
+        <div class="step"><b>2º Bimestre</b><p>Excel — <span class="fav">minha parte favorita ⭐</span> simples e útil no dia a dia</p></div>
+        <div class="step"><b>3º Bimestre</b><p>Pensamento Computacional</p></div>
+        <div class="step"><b>4º Bimestre</b><p>Banco de Dados e Inteligências Artificiais</p></div>
+      </div>
+    </div>
+
+    <div class="paper tilt-l">
+      <div class="tape"></div>
+      <h3>🎯 O que é PTIC?</h3>
+      <p>É a disciplina que prepara o aluno de DS para usar, com autonomia e senso crítico, as ferramentas digitais do dia a dia profissional: documentos, planilhas, bancos de dados e Inteligências Artificiais — sempre com ética e responsabilidade.</p>
+      <ul class="tight">
+        <li>Usar ferramentas de escritório e sistemas operacionais com segurança.</li>
+        <li>Organizar e analisar dados com planilhas (Excel).</li>
+        <li>Entender como os dados são armazenados e consultados (Banco de Dados).</li>
+        <li>Utilizar IAs de forma consciente, crítica e ética.</li>
+        <li>Desenvolver projetos de tecnologia com planejamento e responsabilidade.</li>
+      </ul>
+      <p class="arrow-note"><svg class="doodle" viewBox="0 0 60 30" aria-hidden="true"><path d="M4 20 C 18 6, 34 28, 50 12 M50 12 l-8 -1 M50 12 l-2 8" fill="none" stroke="#D32F2F" stroke-width="2.5" stroke-linecap="round"/></svg> na próxima aba tem a pesquisa completa sobre as IAs, que é parte do conteúdo do 4º bimestre (junto com Banco de Dados)!</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. PESQUISA COMPLETA ============ -->
+  <section id="pesquisa">
+    <span class="sec-label">4 • Pesquisa</span>
+    <h2>Pesquisa: a diferença entre as IAs 🔍</h2>
+    <p>Conteúdo completo e aprofundado do <b>Tutorial Digital</b> — Tema 1 (diferenças) e Tema 2 (fundamentos da IA Generativa), com todo o material original da pesquisa.</p>
+
+    <h3>Tema 1 — Diferenças entre IA tradicional e IA generativa</h3>
+
+    <div class="vs-row">
+      <div class="vs-box trad">
+        <h3>⚙️ O que é Inteligência Artificial Tradicional</h3>
+        <p>A Inteligência Artificial Tradicional é um ramo da IA que utiliza <b>regras lógicas, árvores de decisão, algoritmos determinísticos e sistemas especialistas</b> para simular raciocínio humano. Essa abordagem é extremamente confiável em contextos previsíveis, como diagnósticos e rotinas industriais. A IA tradicional opera com base em estruturas formais de conhecimento, usando linguagens lógicas, estruturas de decisão e regras <b>“se... então...”</b> para simular raciocínio.</p>
+      </div>
+      <div class="vs-box gen">
+        <h3>✨ O que é Inteligência Artificial Generativa</h3>
+        <p>Inteligência artificial generativa (IA generativa ou GenAI) é um ramo da inteligência artificial que usa <b>modelos generativos</b> para produzir <b>texto, imagens, vídeo, áudio, código de programação e outros tipos de dados digitais</b>. Esses modelos aprendem os padrões e as estruturas presentes nos seus dados de treinamento e os usam para criar conteúdo novo em resposta a uma entrada, que em geral é um pedido em linguagem natural, chamado <b>prompt</b>.</p>
+      </div>
+    </div>
+
+    <div class="vs-row">
+      <div class="vs-box trad">
+        <h3>Características da IA Tradicional</h3>
+        <p>A IA Tradicional abrange desde sistemas especialistas com regras explícitas até algoritmos clássicos de aprendizado de máquina (como regressão, árvores de decisão, random forests, SVM e redes neurais clássicas voltadas à classificação ou previsão).</p>
+        <ul class="tight">
+          <li><b>Foco analítico e preditivo:</b> Responde a perguntas do tipo “qual é a categoria?”, “qual será o valor?” ou “qual ação tomar?”, em vez de redigir ou sintetizar criações inéditas.</li>
+          <li><b>Dependência de dados estruturados e rotulados:</b> Modelos supervisionados tradicionais costumam exigir tabelas organizadas, variáveis bem definidas (features) e rótulos claros para treinar com precisão.</li>
+          <li><b>Maior previsibilidade e interpretabilidade:</b> Em muitos algoritmos clássicos (como árvores de decisão ou regressões), é mais direto auditar quais variáveis pesaram em uma decisão, o que favorece áreas reguladas como crédito, saúde e indústria.</li>
+          <li><b>Escopo específico:</b> Um modelo costuma ser treinado para resolver uma tarefa concreta (por exemplo, detectar fraude em transações ou prever demanda), exigindo novos dados e retreino quando o cenário muda.</li>
+        </ul>
+      </div>
+      <div class="vs-box gen">
+        <h3>Características da IA Generativa</h3>
+        <p>A IA Generativa utiliza arquiteturas modernas — como transformers, modelos de linguagem de grande porte (LLMs), modelos de difusão e redes generativas — para estimar distribuições complexas de dados e gerar saídas novas.</p>
+        <ul class="tight">
+          <li><b>Capacidade de criação multimodal e aberta:</b> Produz respostas em linguagem natural, resume documentos, escreve e depura código, gera ilustrações, compõe músicas e cria cenas em vídeo.</li>
+          <li><b>Generalização e adaptação por contexto:</b> Modelos fundacionais podem executar múltiplas tarefas sem retreino específico para cada uma, guiados por instruções (prompts), exemplos no contexto ou ajuste fino (fine-tuning).</li>
+          <li><b>Probabilidade e variabilidade criativa:</b> Cada geração resulta de escolhas probabilísticas sobre tokens ou pixels, permitindo variações ricas e fluidez, mas também trazendo o risco de alucinações (afirmações plausíveis porém incorretas ou inventadas).</li>
+          <li><b>Alto custo computacional no treinamento e na inferência:</b> Treinar e operar grandes modelos generativos geralmente demanda infraestrutura intensiva em GPUs/TPUs e grande volume de dados variados.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vs-row">
+      <div class="vs-box trad">
+        <h3>Exemplos de aplicações da IA Tradicional</h3>
+        <ul class="tight">
+          <li><b>Detecção de fraude bancária:</b> Identificação em tempo real de compras atípicas com base no histórico do cartão, valor, local e horário.</li>
+          <li><b>Sistemas de recomendação clássicos:</b> Sugestão de produtos ou filmes usando filtragem colaborativa e modelos de ranqueamento sobre interações passadas.</li>
+          <li><b>Previsão de demanda e churn:</b> Estimativa de vendas, estoque necessário ou probabilidade de cancelamento de clientes a partir de séries históricas e métricas cadastrais.</li>
+          <li><b>Reconhecimento óptico e classificação direta:</b> Triagem de e-mails como spam ou não spam, diagnóstico assistido por modelos tabulares ou de visão clássica em tarefas delimitadas.</li>
+        </ul>
+      </div>
+      <div class="vs-box gen">
+        <h3>Exemplos de aplicações da IA Generativa</h3>
+        <ul class="tight">
+          <li><b>Assistentes conversacionais e redação:</b> Redação de rascunhos, tradução contextual, explicação de conceitos complexos e síntese de textos longos.</li>
+          <li><b>Programação assistida:</b> Geração de funções, refatoração de código, criação de testes unitários e conversão entre linguagens.</li>
+          <li><b>Criação visual, sonora e audiovisual:</b> Geração de imagens e conceitos artísticos via prompts, locuções sintéticas, trilhas e prototipação de vídeos.</li>
+          <li><b>Busca e análise sintética:</b> Resposta direta a consultas combinando informações de múltiplas fontes em um texto coerente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Uma comparação entre as duas tecnologias</h3>
+    <table>
+      <thead><tr><th>Critério</th><th>IA Tradicional</th><th>IA Generativa</th></tr></thead>
+      <tbody>
+        <tr><td>Objetivo principal</td><td>Classificar, prever, ranquear ou otimizar decisões</td><td>Gerar novo conteúdo (texto, imagem, áudio, código, vídeo)</td></tr>
+        <tr><td>Tipo de saída</td><td>Rótulos, probabilidades, números ou ações</td><td>Conteúdo inédito, estruturado ou criativo, em formato aberto</td></tr>
+        <tr><td>Dados de entrada típicos</td><td>Dados tabulares, séries temporais, registros rotulados</td><td>Grandes corpora de texto, imagens, áudio, código e prompts</td></tr>
+        <tr><td>Versatilidade</td><td>Alta precisão em tarefas específicas e bem delimitadas</td><td>Alta versatilidade em múltiplas tarefas e formatos</td></tr>
+        <tr><td>Principal ponto de atenção</td><td>Viés histórico nos dados e perda de precisão fora do padrão</td><td>Alucinações, inconsistências factuais e custo computacional</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tema 2 — Fundamentos da Inteligência Artificial Generativa</h3>
+
+    <div class="paper tilt-l">
+      <div class="tape"></div>
+      <h3>O conceito de IA Generativa</h3>
+      <p>A Inteligência Artificial Generativa é um ramo da inteligência artificial focado em <b>criar novos conteúdos originais</b> — como textos, imagens, códigos de programação, áudios, músicas e vídeos — a partir de instruções fornecidas pelo usuário (prompts). Diferente de sistemas analíticos que apenas classificam ou preveem dados já existentes, modelos generativos aprendem a estrutura profunda e os padrões estatísticos de grandes volumes de exemplos para produzir material inédito.</p>
+    </div>
+
+    <div class="paper tilt-r">
+      <div class="tape"></div>
+      <h3>Como a IA cria textos, imagens, códigos e outros conteúdos</h3>
+      <p>O funcionamento parte de uma fase de treinamento em larga escala seguida pela geração probabilística (inferência):</p>
+      <ul class="tight">
+        <li><b>Textos e Códigos:</b> Utilizam Grandes Modelos de Linguagem (LLMs) baseados na arquitetura Transformer. O texto ou código é dividido em pequenas unidades chamadas <b>tokens</b> (palavras, sílabas ou símbolos). Com mecanismos de <b>atenção</b>, o modelo avalia o contexto completo e prevê, passo a passo, qual é o próximo token mais provável e coerente com a instrução recebida.</li>
+        <li><b>Imagens e Vídeos:</b> Empregam principalmente modelos de difusão. Durante o treinamento, o sistema aprende a adicionar ruído visual gradualmente a milhões de imagens até virarem estática pura e, depois, aprende o processo inverso. Na hora de criar, ele parte de um quadro de ruído aleatório e o refina etapa por etapa, guiado pela descrição textual, até formar uma imagem ou sequência de quadros em movimento.</li>
+        <li><b>Áudio e Música:</b> Combinam redes neurais sequenciais e modelos de difusão acústica para sintetizar ondas sonoras, replicar timbres de voz com entonação natural ou compor arranjos musicais a partir de descrições de estilo e letra.</li>
+      </ul>
+    </div>
+
+    <h3>Exemplos de ferramentas disponíveis atualmente</h3>
+    <table>
+      <thead><tr><th>Categoria</th><th>Exemplos de Ferramentas</th><th>Foco Principal</th></tr></thead>
+      <tbody>
+        <tr><td>Texto e Raciocínio</td><td>Gemini, ChatGPT, Claude</td><td>Redação, resumo, pesquisa, análise de documentos e conversação multimodal</td></tr>
+        <tr><td>Programação</td><td>GitHub Copilot, Cursor, Claude Code, Google Antigravity</td><td>Autocompletar, refatoração, depuração e criação de aplicações assistidas por agentes</td></tr>
+        <tr><td>Imagens e Design</td><td>Midjourney, Adobe Firefly, Canva Magic Studio, Flux</td><td>Ilustrações, fotorrealismo, edição generativa e peças visuais</td></tr>
+        <tr><td>Vídeo</td><td>Google Veo, OpenAI Sora, Runway, HeyGen, Kling AI</td><td>Geração de cenas a partir de texto/imagem, áudio sincronizado e avatares digitais</td></tr>
+        <tr><td>Áudio e Voz</td><td>ElevenLabs, Descript</td><td>Narração realista em múltiplos idiomas, clonagem de voz e edição via transcrição</td></tr>
+      </tbody>
+    </table>
+
+    <div class="vs-row">
+      <div class="vs-box trad">
+        <h3>Benefícios do uso da IA</h3>
+        <ul class="tight">
+          <li><b>Aumento de produtividade:</b> Automatiza rascunhos, relatórios, traduções e tarefas repetitivas em segundos, liberando tempo para revisão estratégica.</li>
+          <li><b>Aceleração do desenvolvimento de software:</b> Ajuda programadores a escrever testes, explicar códigos legados e prototipar sistemas com muito mais rapidez.</li>
+          <li><b>Democratização criativa:</b> Permite que pessoas sem domínio técnico avançado em design, edição de vídeo ou música transformem ideias em protótipos visuais e sonoros.</li>
+          <li><b>Personalização em escala:</b> Adapta explicações educacionais, materiais de treinamento e atendimentos ao nível e ao contexto de cada usuário.</li>
+        </ul>
+      </div>
+      <div class="vs-box gen">
+        <h3>Limitações e riscos</h3>
+        <ul class="tight">
+          <li><b>Alucinações:</b> Como geram respostas por probabilidade estatística, os modelos podem inventar fatos, citações ou trechos de código inexistentes com tom convincente.</li>
+          <li><b>Vieses nos dados de treinamento:</b> Estereótipos e desequilíbrios presentes nos dados históricos usados no treinamento podem ser reproduzidos nas respostas.</li>
+          <li><b>Direitos autorais e propriedade intelectual:</b> Há debates jurídicos e técnicos sobre o uso de obras protegidas no treinamento e sobre a titularidade do conteúdo gerado.</li>
+          <li><b>Desinformação e deepfakes:</b> A facilidade de criar imagens, áudios e vídeos realistas eleva o risco de fraudes, golpes de identidade e manipulação de opinião pública.</li>
+          <li><b>Segurança e privacidade de dados:</b> Inserir informações confidenciais ou dados pessoais em plataformas públicas pode expor segredos corporativos ou violar normas de proteção de dados.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="paper tilt-l">
+      <div class="tape"></div>
+      <h3>Uso ético e responsável da tecnologia</h3>
+      <ul class="tight">
+        <li><b>Supervisão humana constante (Human-in-the-loop):</b> Nunca publicar textos, diagnósticos, análises jurídicas ou códigos gerados por IA sem verificação crítica de precisão e segurança.</li>
+        <li><b>Transparência:</b> Informar claramente quando conteúdos relevantes (especialmente imagens, vídeos, vozes sintéticas ou textos jornalísticos/acadêmicos) foram criados ou editados com IA.</li>
+        <li><b>Proteção de dados e privacidade:</b> Evitar o envio de dados sensíveis, senhas, informações financeiras ou registros de terceiros em prompts sem garantias corporativas de retenção zero.</li>
+        <li><b>Respeito à autoria e à integridade:</b> Não utilizar ferramentas generativas para imitar a voz, a imagem ou o estilo de pessoas reais sem consentimento explícito, nem para plagiar trabalhos acadêmicos ou profissionais.</li>
+      </ul>
+    </div>
+
+    <div class="paper" style="background:#FFF8DC">
+      <div class="tape"></div>
+      <h3>🧪 Mini-atividade</h3>
+      <p>Escolha uma tarefa do seu dia a dia (resumo, planilha, roteiro) e escreva um <b>prompt</b> para uma IA generativa. Depois, revise criticamente: o que ela acertou? O que precisa corrigir? Essa é a habilidade central de PTIC: <span class="hl">usar IA com pensamento crítico</span>.</p>
+      <p style="text-align:center;margin-top:10px"><a class="btn" href="#inicio">↺ Voltar ao início</a></p>
+    </div>
+  </section>
+
+
+  <!-- ============ FINAL: CARTA ORIGINAL + DECLARAÇÃO ============ -->
+  <section id="final">
+    <span class="sec-label">Final • Carta original + Declaração</span>
+    <h2>Carta original e declaração de IA</h2>
+<div class="paper">
+      <div class="tape"></div>
+      <h3>📄 Carta original completa</h3>
+      <p>Olá! Seja muito bem-vindo à ETEC Sebrae!</p>
+      <p>Quero te apresentar um pouco da nossa escola e falar sobre uma matéria muito importante. A nossa ETEC tem diferentes cursos, mas aqui o foco é Desenvolvimento de Sistemas (DS), e uma das principais disciplinas que você vai ter é a PTIC.</p>
+      <p>O nosso professor é o André Luiz, mais conhecido como "Andrébas". Não fique tão relaxado! Uma hora você vai perceber que a matéria não é tão fácil quanto parece. Alguns trabalhos são bem complicados, mas fique tranquilo: se você prestar atenção e entender o que ele pede, tudo flui bem. Por isso, leve a matéria a sério desde o começo!</p>
+      <p>Para você já ir se preparando, a matéria foi dividida assim durante o ano: no 1º bimestre vimos Word e sistemas operacionais, no 2º aprendemos Excel, no 3º o foco foi <b>Pensamento computacional</b> e no 4º bimestre trabalhamos com <b>Banco de Dados e Inteligências Artificiais</b>.</p>
+      <p>Na minha opinião, a parte mais interessante foi o 2° Bimestre, com Excel, pois foi algo mais simples e fácil de entender. Além do mais, podemos usar no nosso dia a dia.</p>
+      <p>Como alguém que já passou por tudo isso, quero te dar três conselhos baseados no que eu vivi na pele esse ano:</p>
+      <ol style="margin:8px 0 10px 22px">
+        <li style="margin-bottom:8px"><b>Se esforce e não deixe nada para a última hora:</b> No começo, foi difícil acompanhar tudo e percebi que se enrolar com os prazos prejudica demais. Quando eu realmente me esforcei e foquei nas aulas, consegui entregar trabalhos muito melhores e garantir uma boa menção.</li>
+        <li style="margin-bottom:8px"><b>Tenha pensamento crítico com as IAs:</b> Teve momentos em que tentei depender da Inteligência Artificial para resolver tudo e acabei me frustrando, porque ela nem sempre tem a resposta certa e mais atrapalhou do que ajudou. Então, leia sempre tudo com atenção e use a IA com consciência.</li>
+        <li style="margin-bottom:8px"><b>Não guarde suas dúvidas, fale com o professor:</b> Sempre que eu travava em algum trabalho ou tinha uma ideia, mas não sabia se estava certa, eu ia falar com o Andrébas. Perguntar para ele me ajudou bastante! Ele vai te guiar pelo caminho certo. Então não tenha medo de perguntar.</li>
+      </ol>
+      <p>Para fechar, faça amigos! Ter um grupo que se ajuda e se comunica faz toda a diferença no curso.</p>
+      <p>Agora uma frase que eu queria ter ouvido antes é: “Não se cobre tanto e respeite o seu tempo; está tudo bem não entender tudo de primeira, o importante é não desistir!”</p>
+      <p>Boa sorte no curso e aproveite muito!</p>
+      <p class="sign">- Clarice Yuna</p>
+    </div>
+<div class="decl">
+      <h3>🤖 Declaração de uso de IA</h3>
+      <p>Neste trabalho usei <b>Gemini</b> e <b>Arena</b> | Gemini - 4 - argon - high e Arena Agent para melhorar a organização e ortográfica do texto e conferir se há algo faltando, com o Arena criou o site/apresentação, e acabou faltando a organização, coerência na parte dos temas dos bimestres e conselhos, conferi que havia falta do tema do bimestre mais interessante, não tinha deixado claro a minha experiência e arrumei adicionando isso, <b>no período de 27 de novembro de 2026</b>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <b>Tutorial Digital — ETEC Sebrae</b> • PTIC • Desenvolvimento de Sistemas • IA Tradicional x IA Generativa<br>
+    Baseado no PDF “Tutorial Digital” (Temas 1 e 2 + Carta da Clarice Yuna). Informações da escola: Centro Paula Souza — Etec Sebrae (Campos Elíseos).
+  </div>
+</footer>
+
+<script>
+  // destaca a aba conforme a seção visível
+  const links=[...document.querySelectorAll('nav.tabs a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id));
+      }
+    });
+  },{rootMargin:'-40% 0px -50% 0px'});
+  secs.forEach(s=>s&&obs.observe(s));
+</script>
+</body>
+</html>
